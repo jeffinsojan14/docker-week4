@@ -1,0 +1,39 @@
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: week4-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - week4-network
+
+  backend:
+    build: ./backend
+    container_name: week4-backend
+    expose:
+      - "3000"
+    depends_on:
+      - database
+    networks:
+      - week4-network
+
+  database:
+    image: mysql:8.0
+    container_name: week4-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: week4db
+    volumes:
+      - week4-db-data:/var/lib/mysql
+    networks:
+      - week4-network
+
+networks:
+  week4-network:
+    driver: bridge
+
+volumes:
+  week4-db-data:
